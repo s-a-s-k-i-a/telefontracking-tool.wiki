@@ -1,6 +1,6 @@
 ## 🛠️ Hinweise
 
-- Das Tool wird unter individueller Lizenz veröffentlicht. [LICENSE.txt](../blob/main/LICENSE.txt)
+- Das Tool wird unter individueller Lizenz veröffentlicht. [LICENSE.txt](https://github.com/s-a-s-k-i-a/telefontracking-tool/blob/main/LICENSE)
 - Bitte beachte: Es handelt sich **nicht um ein öffentliches Open-Source-Projekt** im klassischen Sinn.
 
 ---
