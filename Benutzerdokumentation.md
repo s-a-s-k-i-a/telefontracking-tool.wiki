@@ -23,7 +23,7 @@ Es gibt drei Arten von Benutzer:innen:
   - sehen und bearbeiten nur ihre eigenen Anrufe des aktuellen Tages
   - können keine anderen Nutzer:innen verwalten
 
-- **Super-Admin (ID 1)**:
+- **Super-Admin**:
   - sieht sowohl alle nicht kategorisierten als auch alle bereits kategorisierten Anrufe, die sich derzeit in der Datenbank befinden
   - kann neue Mitarbeitende anlegen, bearbeiten oder löschen
   - kann Passwörter ändern und Adminrechte zuweisen oder entziehen
