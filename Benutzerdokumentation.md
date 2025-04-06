@@ -1,8 +1,4 @@
-## 📘 Benutzerhandbuch
-
-### Telefontracking Tool
-
-Dieses Benutzerhandbuch richtet sich an alle Anwender\:innen, die das Telefontracking Tool im Tagesgeschäft nutzen. Es beschreibt die wichtigsten Funktionen aus Sicht von Mitarbeitenden sowie (Super-)Admins – verständlich, knapp und praxisnah.
+Dieses Benutzerhandbuch richtet sich an alle Anwender:innen, die das Telefontracking Tool im Tagesgeschäft nutzen. Es beschreibt die wichtigsten Funktionen aus Sicht von Mitarbeitenden sowie (Super-)Admins – verständlich, knapp und praxisnah.
 
 ---
 
@@ -21,32 +17,30 @@ Die Kombination aus ID und Passwort muss exakt stimmen. Bei Falscheingabe erfolg
 
 #### Rollenmodell
 
-Es gibt zwei Arten von Benutzer\:innen:
+Es gibt drei Arten von Benutzer:innen:
 
 - **Mitarbeiter**:
-
   - sehen und bearbeiten nur ihre eigenen Anrufe des aktuellen Tages
-  - können keine anderen Nutzer\:innen verwalten
+  - können keine anderen Nutzer:innen verwalten
 
 - **Super-Admin (ID 1)**:
-
   - sieht sowohl alle nicht kategorisierten als auch alle bereits kategorisierten Anrufe, die sich derzeit in der Datenbank befinden
   - kann neue Mitarbeitende anlegen, bearbeiten oder löschen
   - kann Passwörter ändern und Adminrechte zuweisen oder entziehen
-  - sieht alle Anrufe aller Nutzer\:innen
-  - kann neue Mitarbeitende anlegen, bearbeiten oder löschen
-  - kann Passwörter ändern und Adminrechte zuweisen oder entziehen
 
-- **Mitarbeiter mit Adminrechten:** kann alles was der Super-Admin kann, außer Adminrechte zuweisen und entziehen oder Mitarbeitende löschen
+- **Mitarbeiter mit Adminrechten:**
+  - kann alles was der Super-Admin kann, außer Adminrechte zuweisen und entziehen oder Mitarbeitende löschen
 
 ---
 
 ### 📞 Anrufübersicht verstehen
 
-Nach erfolgreichem Login siehst du die **Anrufübersicht**. Sie besteht aus zwei Tabellen:
+Nach erfolgreichem Login siehst du die **Anrufübersicht**. Sie besteht aus vier Tabellen:
 
 - **Offene Anrufe**: Noch nicht kategorisierte Anrufe des heutigen Tages
+- **Anrufe außerhalb der Geschäftszeiten**: Noch nicht kategorisierte Rückrufe
 - **Bearbeitete Anrufe**: Bereits zugewiesene Anrufe des heutigen Tages mit Status, Datum und ggf. Bestellinfos
+- **Erledigte Rückrufe**: Kategorisierte Anrufe außerhalb der Geschäftszeiten
 
 Neue Anrufe werden automatisch erkannt und erscheinen innerhalb weniger Sekunden in der oberen Liste.
 
@@ -54,85 +48,86 @@ Neue Anrufe werden automatisch erkannt und erscheinen innerhalb weniger Sekunden
 
 ### 🟢 Anrufe kategorisieren
 
-Klicke in der Zeile eines offenen Anrufs auf eine der Schaltflächen (**Achtung! Die Auswahl wird sofort gespeichert, außer bei der Auswahl "Einkauf".**):
+Klicke in der Zeile eines offenen Anrufs auf eine der Schaltflächen:
 
 - `Beratung`
 - `Einkauf`
 - `Reklamation`
+- `Sonstiges`
 
-Neben der sofortigen Speicherung , wird zusätzlich ein Google Analytics Event ausgelöst.
+**Achtung:** Die Auswahl wird sofort gespeichert – **außer bei der Auswahl "Einkauf" oder "Sonstiges"**, dort wird ein Eingabedialog geöffnet.
+
+---
 
 #### Sonderfall: Einkauf
 
-Wenn du "Einkauf" auswählst, öffnet sich ein kleines Fenster (Dialog). Hier kannst du:
+Bei Auswahl von „Einkauf“ erscheint ein Dialog mit zwei Pflichtfeldern:
 
-- die **Bestellnummer** eintragen
-- die **Bestellsumme** erfassen (in Euro)
+- **Bestellnummer** (Pflichtfeld, darf nicht nur aus Leerzeichen bestehen)
+- **Bestellsumme** in Euro (Pflichtfeld, Punkt oder Komma möglich, keine Leerzeichen-only-Eingabe)
 
-Beide Felder sind Pflichtangaben.
+➡️ Wenn eines der beiden Felder leer oder ungültig ist, wird der Dialog nicht verarbeitet. Du bekommst einen Hinweis angezeigt.
 
-Nach dem Speichern erscheint der Eintrag in der unteren Tabelle.
+---
+
+#### Sonderfall: Sonstiges
+
+Bei Auswahl von „Sonstiges“ öffnet sich ein Dialog mit einem Textfeld:
+
+- **Notiz** (Pflichtfeld, Eingabe darf nicht nur aus Leerzeichen bestehen)
 
 ---
 
 ### 🔄 Automatische Aktualisierung
 
-Die Anruflisten werden alle **60 Sekunden automatisch aktualisiert**. Neue Anrufe erscheinen direkt oben in der Tabelle.
+Die Anruflisten werden alle **30 Sekunden automatisch aktualisiert**.
 
-Ein Hinweis mit ⏳ zeigt an, wann die nächste Aktualisierung erfolgt.
-
-Wenn ein anderer Mitarbeiter denselben Anruf schneller bearbeitet, verschwindet dieser automatisch aus deiner Liste. Du wirst benachrichtigt, falls du gerade an einem solchen Anruf gearbeitet hast.
+Ein Countdown zeigt die verbleibenden Sekunden bis zur nächsten Aktualisierung. Wenn ein anderer Nutzer denselben Anruf bereits bearbeitet hat, wird dieser automatisch aus deiner Liste entfernt.
 
 ---
 
 ### 📈 Google Analytics Integration
 
-Sobald ein Anruf kategorisiert wird, sendet das Tool automatisch ein Event an Google Analytics. Folgende Ereignisse werden getrackt:
+Folgende Events werden automatisch an Google Analytics gesendet:
 
-- `call_status_set` → Bei Auswahl eines Status (Beratung, Einkauf, Reklamation)
-- `conversion` → Bei "Einkauf" mit zusätzlicher Übergabe von:
-  - Google Click ID (sofern vorhanden)
-  - Bestellwert
-  - Bestellnummer
-
-Diese Daten helfen später bei der Erfolgsauswertung von Marketing-Kampagnen.
+- `call_status_set` – bei Auswahl eines Status (Beratung, Einkauf, Reklamation, Sonstiges)
+- `conversion` – bei „Einkauf“ (inkl. Bestellnummer, Bestellsumme und Google Click ID, sofern vorhanden)
+- `callback_processed` – bei Kategorisierung eines Anrufs außerhalb der Geschäftszeiten
 
 ---
 
 ### 👥 Super-Admin Funktionen
 
-Nur sichtbar für den Super-Admin – diese Sektion befindet sich unterhalb der Anrufübersicht:
+Nur sichtbar für den Super-Admin (ID 1):
 
-- **Mitarbeiter anlegen**: Formular mit Anrede, Vorname, Nachname, frei wählbares Passwort, Adminstatus (Checkbox)
-- **Mitarbeiter bearbeiten**: Öffnet Dialog zur Änderung von Namen, Anrede, Passwort und Rolle
-- **Mitarbeiter löschen**: Entfernt den Eintrag dauerhaft
-
-Jede Aktion wird direkt verarbeitet. Erfolg oder Fehler werden in der Tabelle angezeigt.
+- **Mitarbeiter anlegen:** Anrede, Vorname, Nachname, Passwort, optional Admin-Rechte
+- **Mitarbeiter bearbeiten:** Änderungen an Name, Passwort, Adminstatus
+- **Mitarbeiter löschen:** Entfernt den Datensatz vollständig
 
 ---
 
 ### 🧾 Tipps zur Dateneingabe
 
-- Telefonnummern werden automatisch über Matelso eingetragen – keine manuelle Eingabe nötig
-- Bestellsumme kann mit Punkt oder Komma eingegeben werden – das System konvertiert automatisch
-- Google Click ID (GCLID) wird mitgeliefert, wenn sie im Push enthalten ist
-- Dialogfelder prüfen automatisch, ob beide Eingaben ausgefüllt sind (bei "Einkauf")
+- **Telefonnummern** werden automatisch übermittelt – keine manuelle Eingabe nötig
+- **Bestellsumme**: Punkt oder Komma erlaubt – Eingabe wird automatisch erkannt
+- **Google Click ID (GCLID)** wird automatisch übernommen (falls vorhanden)
+- Eingaben, die nur aus Leerzeichen bestehen, werden systemseitig abgelehnt
 
 ---
 
 ### ❓ Fehlermeldungen und Verhalten
 
-- Bei Serverfehlern erscheint eine **rote Fehlermeldung** im Interface
-- Bei Erfolg eine **grüne Bestätigung**
-- Wenn du versuchst, denselben Anruf wie ein Kollege zu bearbeiten, wird dir das direkt mitgeteilt – der Dialog wird automatisch geschlossen
+- Erfolgreiche Aktionen werden **grün** bestätigt
+- Fehlerhafte oder unvollständige Eingaben werden **rot** angezeigt
+- Bei gleichzeitiger Bearbeitung desselben Anrufs wird ein Hinweis eingeblendet
 
 ---
 
 ### 📩 Support & Rückfragen
 
-Bei Problemen oder Unklarheiten wende dich an die entwickelnde Stelle:\
+Bei Problemen oder Rückfragen:  
 **Saskia Teichmann** – [[wp-studio.dev](https://wp-studio.dev/)](https://wp-studio.dev)
 
 ---
 
-> Letzte Aktualisierung: März 2025
+> Letzte Aktualisierung: April 2025
